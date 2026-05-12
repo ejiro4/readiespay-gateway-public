@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReadiesPay API documentation</title>
+  <meta name="description" content="ReadiesPay API documentation — Nigerian payments (card, NIP, USSD, QR) under a single API." />
+  <link rel="icon" type="image/png" href="/readies-logo.png" />
+  <style>
+    :root {
+      --readies-green: #165a2c;
+      --readies-green-hover: #0f3f1f;
+      --readies-green-soft: rgba(22, 90, 44, 0.08);
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    a { color: var(--readies-green); text-decoration: none; }
+    a:hover { color: var(--readies-green-hover); }
+
+    header.site {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .site-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .brand img { width: 28px; height: 28px; }
+    .nav { display: flex; gap: 18px; font-size: 14px; color: var(--ink-muted); }
+    .nav a { color: var(--ink-muted); }
+    .nav a:hover { color: var(--readies-green); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .hero { margin-bottom: 48px; }
+    .hero .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--readies-green);
+      background: var(--readies-green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 640px;
+      margin: 0 0 24px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--readies-green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--readies-green-hover); color: #fff; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--readies-green); color: var(--readies-green); }
+
+    h2.section {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .grid.featured {
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      margin-bottom: 40px;
+    }
+    .card.featured {
+      border-color: var(--readies-green);
+      background: linear-gradient(180deg, #fff 0%, var(--readies-green-soft) 100%);
+    }
+    .card.featured h3 { font-size: 18px; }
+    .card .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--readies-green);
+      background: var(--readies-green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+      color: var(--ink);
+    }
+    .card:hover {
+      border-color: var(--readies-green);
+      color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 .arrow {
+      color: var(--readies-green);
+      transition: transform 120ms ease;
+    }
+    .card:hover h3 .arrow { transform: translateX(2px); }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      main { padding: 40px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="site-inner">
+      <div class="brand">
+        <img src="/readies-logo.png" alt="" />
+        <span>ReadiesPay API</span>
+      </div>
+      <nav class="nav">
+        <a href="/reference">Reference</a>
+        <a href="https://dashboard.readiespay.com" target="_blank" rel="noopener">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">OpenAPI 3.1</span>
+      <h1>Build Nigerian payments under one API</h1>
+      <p>Card, NIP bank transfer, USSD, and QR rails behind a single, predictable interface. Pick a group below to jump straight into the endpoints you need.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/reference">Browse full reference →</a>
+        <a class="btn btn-secondary" href="https://dashboard.readiespay.com" target="_blank" rel="noopener">Get sandbox keys</a>
+      </div>
+    </section>
+
+    <h2 class="section">Get started</h2>
+    <div class="grid featured">
+      <a class="card featured" href="/quickstart">
+        <span class="pill">Start here</span>
+        <h3>Quickstart <span class="arrow">→</span></h3>
+        <p>Sign up, configure a webhook, and ship an end-to-end ReadiesPay collection in under 10 minutes. Sandbox-only — no provider credentials needed.</p>
+      </a>
+      <a class="card featured" href="/sandbox-testing">
+        <span class="pill">Reference</span>
+        <h3>Sandbox testing <span class="arrow">→</span></h3>
+        <p>Magic test PANs and amounts that drive deterministic outcomes — success, declined, insufficient funds, abandoned, OTP, and more.</p>
+      </a>
+    </div>
+
+    <h2 class="section">Public API</h2>
+    <div class="grid">
+      <a class="card" href="/reference#tag/transactions">
+        <h3>Transactions <span class="arrow">→</span></h3>
+        <p>Initialize, verify, and list payments across every rail.</p>
+      </a>
+      <a class="card" href="/reference#tag/virtual-accounts">
+        <h3>Virtual Accounts <span class="arrow">→</span></h3>
+        <p>Issue dedicated NUBANs and reconcile inbound NIP credits.</p>
+      </a>
+      <a class="card" href="/reference#tag/transfers">
+        <h3>Transfers <span class="arrow">→</span></h3>
+        <p>Outbound NIP payouts to merchant or third-party accounts.</p>
+      </a>
+      <a class="card" href="/reference#tag/customers">
+        <h3>Customers <span class="arrow">→</span></h3>
+        <p>Tokenized customer and card records for repeat charges.</p>
+      </a>
+      <a class="card" href="/reference#tag/refunds">
+        <h3>Refunds <span class="arrow">→</span></h3>
+        <p>Full or partial refunds against settled payments.</p>
+      </a>
+      <a class="card" href="/reference#tag/balance">
+        <h3>Balance <span class="arrow">→</span></h3>
+        <p>Wallet, pending, and reserve balances plus settlement history.</p>
+      </a>
+      <a class="card" href="/reference#tag/webhooks">
+        <h3>Webhooks <span class="arrow">→</span></h3>
+        <p>Inspect delivered events and trigger test deliveries.</p>
+      </a>
+      <a class="card" href="/reference#tag/settings">
+        <h3>Settings <span class="arrow">→</span></h3>
+        <p>Effective merchant settings — read and limited writes.</p>
+      </a>
+      <a class="card" href="/reference#tag/fees">
+        <h3>Fees <span class="arrow">→</span></h3>
+        <p>Quote per-transaction fees before charging.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; ReadiesPay</span>
+    <span><a href="/reference">API reference</a> · <a href="/openapi.json">OpenAPI spec</a></span>
+  </footer>
+</body>
+</html>

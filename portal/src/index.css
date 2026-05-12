@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  /* ReadiesPay brand — forest green, derived from the logo */
+  --color-brand-50:  #f1f7f3;
+  --color-brand-100: #dceadf;
+  --color-brand-200: #b4d2bc;
+  --color-brand-300: #84b38f;
+  --color-brand-400: #519568;
+  --color-brand-500: #2e7b4a;
+  --color-brand-600: #1e6339;
+  --color-brand-700: #165a2c;
+  --color-brand-800: #124823;
+  --color-brand-900: #0c321a;
+  --color-brand-950: #062011;
+
+  /* Muted gold — rare accent for warnings / highlights, not CTAs */
+  --color-accent-50:  #fbf7ee;
+  --color-accent-100: #f5ecd0;
+  --color-accent-200: #e9d599;
+  --color-accent-300: #d9b765;
+  --color-accent-500: #c49a3f;
+  --color-accent-600: #a77e2f;
+  --color-accent-700: #855f22;
+
+  /* Ink — warmer than slate, paired with forest green */
+  --color-ink-50:  #f8f7f5;
+  --color-ink-100: #eeece8;
+  --color-ink-200: #dcd8d0;
+  --color-ink-300: #bab4a7;
+  --color-ink-400: #8d877a;
+  --color-ink-500: #6b6558;
+  --color-ink-600: #4f4a3f;
+  --color-ink-700: #3a362e;
+  --color-ink-800: #25231e;
+  --color-ink-900: #141310;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-ink-50);
+    color: var(--color-ink-900);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Subtle focus ring across the whole app */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors bg-white text-ink-800 border border-ink-200 hover:border-ink-300 hover:bg-ink-50 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors text-ink-700 hover:text-ink-900 hover:bg-ink-100;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20;
+  }
+  .input-readonly {
+    @apply w-full rounded-md border border-ink-200 px-3 py-2 text-sm bg-ink-50 text-ink-600;
+  }
+
+  .card {
+    @apply bg-white rounded-lg border border-ink-100 shadow-[0_1px_2px_rgba(20,19,16,0.04)];
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink-700 mb-1.5;
+  }
+
+  .help {
+    @apply text-xs text-ink-500 mt-1;
+  }
+
+  .error-text {
+    @apply text-xs text-red-600 mt-1;
+  }
+
+  .alert-error {
+    @apply rounded-md px-3 py-2 text-sm bg-red-50 border border-red-200 text-red-800;
+  }
+  .alert-warn {
+    @apply rounded-md px-3 py-2 text-sm bg-accent-50 border border-accent-200 text-accent-700;
+  }
+  .alert-info {
+    @apply rounded-md px-3 py-2 text-sm bg-brand-50 border border-brand-100 text-brand-800;
+  }
+}
